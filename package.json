@@ -1,0 +1,28 @@
+{
+  "name": "khizo-zone",
+  "version": "1.0.0",
+  "description": "Khizo Zone — Mobile Specs, Live 360° 3D Inspection & Interactive Phone OS Simulator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "khizo-zone",
+    "whatmobile",
+    "smartphone-specs",
+    "threejs-3d-phone",
+    "phone-simulator"
+  ],
+  "author": "Khizo Zone",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "three": "^0.187.0"
+  }
+}

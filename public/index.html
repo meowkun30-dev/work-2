@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khizo Zone — Mobile Specs, 360° 3D View &amp; Live Phone Simulator</title>
+  <meta name="description" content="Explore mobile prices, full specs, 360-degree 3D hardware view, and interactive phone OS simulations before you buy on Khizo Zone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#catalog" class="brand" id="brandHomeBtn">
+        <div class="brand-logo" aria-hidden="true">KZ</div>
+        <div class="brand-text">
+          <span class="brand-name">Khizo <strong>Zone</strong></span>
+          <span class="brand-sub">Specs • 360° 3D • Phone Simulator</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="Search iPhone 16 Pro, 200MP, Snapdragon, Infinix..."
+          aria-label="Search phones"
+        />
+        <button class="btn-clear-search" id="clearSearchBtn" hidden aria-label="Clear search">✕</button>
+      </div>
+
+      <nav class="topbar-actions">
+        <button class="pill-toggle" id="currencyToggle" title="Switch PKR / USD">
+          <span id="currencyLabel">PKR Rs.</span>
+        </button>
+        <button class="nav-btn" id="openCompareNavBtn">
+          Compare <span class="badge-count" id="compareCountBadge">0</span>
+        </button>
+        <button class="nav-btn nav-btn-accent" id="openAdminBtn">+ Add Phone</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">WhatMobile-Style Specs + Try Before You Buy</div>
+        <h1>Inspect Every Side in <span class="text-gradient">3D</span> &amp; Use the Phone Live Before Buying</h1>
+        <p>
+          Compare latest mobile prices, full hardware specs, PTA status, 360° 3D body angles, and an interactive OS &amp; Camera simulator for every smartphone in <strong>Khizo Zone</strong>.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-primary" id="tryFeaturedBtn">Try Featured Phone in 3D + Simulator</button>
+          <a href="#catalog" class="btn-ghost">Browse All Phones</a>
+        </div>
+      </div>
+      <div class="hero-stats-card">
+        <div class="stat-item">
+          <span class="stat-value" id="statPhones">--</span>
+          <span class="stat-label">Verified Phones</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statBrands">--</span>
+          <span class="stat-label">Top Brands</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statSims">--</span>
+          <span class="stat-label">Simulations Run</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statReviews">--</span>
+          <span class="stat-label">Buyer Reviews</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-layout" id="catalog">
+    <aside class="sidebar" aria-label="Phone filters">
+      <div class="filter-card">
+        <div class="filter-head">
+          <h2>Brands</h2>
+          <button class="link-reset" id="resetFiltersBtn">Reset All</button>
+        </div>
+        <div class="brand-list" id="brandList"></div>
+      </div>
+
+      <div class="filter-card">
+        <h2>Price Bracket (PKR)</h2>
+        <div class="chip-grid" id="priceBracketGrid">
+          <button class="filter-chip active" data-min="0" data-max="9999999">All Prices</button>
+          <button class="filter-chip" data-min="0" data-max="50000">Under 50k</button>
+          <button class="filter-chip" data-min="50000" data-max="120000">50k – 120k</button>
+          <button class="filter-chip" data-min="120000" data-max="250000">120k – 250k</button>
+          <button class="filter-chip" data-min="250000" data-max="9999999">Flagship 250k+</button>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <h2>OS &amp; Features</h2>
+        <div class="chip-grid" id="osFilterGrid">
+          <button class="filter-chip active" data-os="all">All OS</button>
+          <button class="filter-chip" data-os="ios">Apple iOS</button>
+          <button class="filter-chip" data-os="oneui">Samsung One UI</button>
+          <button class="filter-chip" data-os="hyperos">Xiaomi HyperOS</button>
+          <button class="filter-chip" data-os="pixel">Google Pixel</button>
+          <button class="filter-chip" data-os="nothingos">Nothing OS</button>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="filter5g" />
+          <span>5G Capable Only</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="filter12gb" />
+          <span>12GB+ RAM Only</span>
+        </label>
+      </div>
+    </aside>
+
+    <section class="catalog-section">
+      <div class="catalog-toolbar">
+        <div>
+          <h2 id="catalogTitle">All Smartphones</h2>
+          <span class="result-meta" id="resultCount">Loading catalog...</span>
+        </div>
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort:</label>
+          <select id="sortSelect">
+            <option value="popular">Most Popular</option>
+            <option value="simulated">Most Simulated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="newest">Newest Launch</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="phone-grid" id="phoneGrid"></div>
+    </section>
+  </main>
+
+  <!-- Sticky Compare Tray -->
+  <div class="compare-tray" id="compareTray" hidden>
+    <div class="container compare-tray-inner">
+      <div class="compare-tray-items" id="compareTrayItems"></div>
+      <div class="compare-tray-actions">
+        <button class="btn-ghost btn-sm" id="clearCompareBtn">Clear</button>
+        <button class="btn-primary btn-sm" id="launchCompareBtn">Compare Phones</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Phone Detail + 3D + Simulator Studio Modal -->
+  <div class="modal-backdrop" id="studioModal" hidden role="dialog" aria-modal="true" aria-labelledby="studioPhoneName">
+    <div class="modal-shell studio-shell">
+      <div class="studio-header">
+        <div>
+          <div class="studio-breadcrumb">
+            <span id="studioBrand">Brand</span> • <span id="studioRelease">2024</span> •
+            <span class="pta-badge" id="studioPta">PTA Approved</span>
+          </div>
+          <h2 id="studioPhoneName">Phone Name</h2>
+          <p class="studio-tagline" id="studioTagline"></p>
+        </div>
+        <div class="studio-header-right">
+          <div class="studio-price-box">
+            <span class="studio-price" id="studioPrice">Rs. 0</span>
+            <span class="studio-rating" id="studioRating">★ 4.8</span>
+          </div>
+          <button class="btn-compare-studio" id="studioCompareBtn">+ Compare</button>
+          <button class="modal-close" id="closeStudioBtn" aria-label="Close studio">✕</button>
+        </div>
+      </div>
+
+      <div class="studio-body">
+        <!-- Interactive Lab: 3D View + Live Phone Simulator -->
+        <section class="interactive-lab">
+          <div class="lab-mode-bar">
+            <div class="lab-tabs" role="tablist">
+              <button class="lab-tab active" data-mode="split" role="tab">3D + Simulator Split</button>
+              <button class="lab-tab" data-mode="3d" role="tab">360° 3D View Only</button>
+              <button class="lab-tab" data-mode="sim" role="tab">Phone Simulator Only</button>
+            </div>
+            <div class="color-picker-wrap">
+              <span class="color-label">Color: <strong id="activeColorName">Default</strong></span>
+              <div class="swatch-row" id="studioColorSwatches"></div>
+            </div>
+          </div>
+
+          <div class="lab-stage mode-split" id="labStage">
+            <!-- 3D Hardware Panel -->
+            <div class="stage-panel panel-3d" id="panel3d">
+              <div class="panel-top-bar">
+                <span class="panel-badge">360° 3D Hardware View</span>
+                <span class="dim-pill" id="dims3dBadge">163 × 77.6 × 8.2 mm</span>
+              </div>
+              <div class="canvas-3d-host" id="canvas3dHost">
+                <div class="canvas-loading" id="canvasLoading">Initializing 3D Phone Model...</div>
+              </div>
+              <div class="controls-3d-bar">
+                <button class="cam-btn active" data-view="iso">3/4 View</button>
+                <button class="cam-btn" data-view="front">Front</button>
+                <button class="cam-btn" data-view="back">Back</button>
+                <button class="cam-btn" data-view="left">Left</button>
+                <button class="cam-btn" data-view="right">Right</button>
+                <button class="cam-btn" data-view="top">Top</button>
+                <button class="cam-btn" data-view="bottom">Bottom</button>
+                <button class="cam-btn" id="toggleSpinBtn" title="Toggle Auto Rotate">⟳ Spin</button>
+                <button class="cam-btn" id="toggleScreen3dBtn" title="Toggle 3D Screen On/Off">⏻ Screen</button>
+              </div>
+              <div class="hardware-feature-note" id="hardwareFeatureNote"></div>
+            </div>
+
+            <!-- Live OS Simulator Panel -->
+            <div class="stage-panel panel-sim" id="panelSim">
+              <div class="panel-top-bar">
+                <span class="panel-badge panel-badge-sim">Live Phone Simulator</span>
+                <span class="dim-pill" id="simOsBadge">iOS 18 • 120Hz</span>
+              </div>
+              <div class="sim-host" id="simHost"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Highlights + Full WhatMobile Specs + Reviews -->
+        <section class="details-grid">
+          <div class="specs-column">
+            <div class="highlights-box">
+              <h3>Why Buy This Phone?</h3>
+              <ul id="studioHighlights"></ul>
+            </div>
+
+            <div class="specs-box">
+              <h3>Full Specifications</h3>
+              <div class="specs-table" id="studioSpecsTable"></div>
+            </div>
+          </div>
+
+          <div class="reviews-column">
+            <div class="reviews-box">
+              <h3>Community Reviews (<span id="reviewsCount">0</span>)</h3>
+              <form class="review-form" id="reviewForm">
+                <div class="form-row">
+                  <input type="text" id="revAuthor" placeholder="Your Name" required minlength="2" maxlength="50" />
+                  <select id="revRating" aria-label="Rating">
+                    <option value="5">★★★★★ (5/5)</option>
+                    <option value="4">★★★★☆ (4/5)</option>
+                    <option value="3">★★★☆☆ (3/5)</option>
+                    <option value="2">★★☆☆☆ (2/5)</option>
+                    <option value="1">★☆☆☆☆ (1/5)</option>
+                  </select>
+                </div>
+                <input type="text" id="revTitle" placeholder="Headline (e.g. Smooth 120Hz & great camera)" maxlength="80" />
+                <textarea id="revComment" rows="3" placeholder="Share your experience or simulator impression..." required minlength="5" maxlength="600"></textarea>
+                <button type="submit" class="btn-primary btn-sm">Post Review</button>
+                <span class="form-feedback" id="reviewFeedback"></span>
+              </form>
+              <div class="reviews-list" id="reviewsList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal-backdrop" id="compareModal" hidden role="dialog" aria-modal="true" aria-label="Compare smartphones">
+    <div class="modal-shell compare-shell">
+      <div class="studio-header">
+        <div>
+          <div class="studio-breadcrumb">Khizo Zone Side-by-Side Spec Battle</div>
+          <h2>Phone Comparison</h2>
+        </div>
+        <button class="modal-close" id="closeCompareBtn" aria-label="Close comparison">✕</button>
+      </div>
+      <div class="compare-content" id="compareContent"></div>
+    </div>
+  </div>
+
+  <!-- Admin Add Phone Modal -->
+  <div class="modal-backdrop" id="adminModal" hidden role="dialog" aria-modal="true" aria-label="Add new phone">
+    <div class="modal-shell admin-shell">
+      <div class="studio-header">
+        <div>
+          <div class="studio-breadcrumb">Khizo Zone Backend CMS</div>
+          <h2>Add New Smartphone</h2>
+        </div>
+        <button class="modal-close" id="closeAdminBtn" aria-label="Close admin panel">✕</button>
+      </div>
+      <form class="admin-form" id="adminForm">
+        <p class="admin-hint">
+          Adds directly to the Khizo Zone backend database with an instant 3D hardware model &amp; OS simulator.
+          Demo Admin Key: <code>khizo-admin-2026</code>
+        </p>
+        <div class="admin-grid">
+          <label>Admin Key
+            <input type="password" id="admKey" value="khizo-admin-2026" required />
+          </label>
+          <label>Brand
+            <input type="text" id="admBrand" placeholder="e.g. Samsung, Apple, Vivo" required />
+          </label>
+          <label>Model Name
+            <input type="text" id="admName" placeholder="e.g. Galaxy S25 Ultra" required />
+          </label>
+          <label>Price (PKR)
+            <input type="number" id="admPrice" placeholder="e.g. 249999" required min="5000" />
+          </label>
+          <label>Tagline
+            <input type="text" id="admTagline" placeholder="e.g. 200MP • 120Hz AMOLED • Snapdragon" />
+          </label>
+          <label>Chipset
+            <input type="text" id="admChipset" placeholder="e.g. Snapdragon 8 Elite" />
+          </label>
+          <label>3D Camera Style
+            <select id="admCameraStyle">
+              <option value="samsung-rings">Floating Vertical Rings (Samsung)</option>
+              <option value="iphone-pro">Triangular Pro Island (iPhone Pro)</option>
+              <option value="iphone-dual">Dual Camera Island</option>
+              <option value="pixel-visor">Horizontal Camera Visor (Pixel)</option>
+              <option value="circle-pro">Large Circular Leica/Hasselblad</option>
+              <option value="nothing-glyph">Transparent Glyph LEDs (Nothing)</option>
+              <option value="cyber-gaming">Cyber Mecha RGB (Gaming)</option>
+              <option value="vivo-aura">Aura Light Portrait Square</option>
+            </select>
+          </label>
+          <label>OS Simulator Skin
+            <select id="admOsFamily">
+              <option value="oneui">Samsung One UI</option>
+              <option value="ios">Apple iOS</option>
+              <option value="hyperos">Xiaomi HyperOS</option>
+              <option value="pixel">Google Pixel UI</option>
+              <option value="oxygenos">OnePlus OxygenOS</option>
+              <option value="nothingos">Nothing OS</option>
+              <option value="xos">Gaming XOS / HiOS</option>
+            </select>
+          </label>
+          <label>Screen Size (inches)
+            <input type="number" step="0.01" id="admScreenInches" value="6.7" />
+          </label>
+          <label>Refresh Rate (Hz)
+            <input type="number" id="admHz" value="120" />
+          </label>
+          <label>RAM (GB)
+            <input type="number" id="admRam" value="12" />
+          </label>
+          <label>Battery (mAh)
+            <input type="number" id="admBattery" value="5000" />
+          </label>
+          <label>Main Camera Summary
+            <input type="text" id="admCamera" value="50 MP OIS + 12 MP Ultrawide" />
+          </label>
+          <label>Body Color
+            <input type="color" id="admColor" value="#3b82f6" />
+          </label>
+        </div>
+        <div class="admin-actions">
+          <span class="form-feedback" id="adminFeedback"></span>
+          <button type="submit" class="btn-primary">Save to Khizo Zone DB</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Khizo Zone</strong> — Built for buyers who want real specs, 360° hardware clarity &amp; live phone simulation.
+      </div>
+      <div class="footer-links">
+        <span>API Health: <code id="footerApiStatus">Checking...</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
